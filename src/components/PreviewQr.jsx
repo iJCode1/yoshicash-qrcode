@@ -94,12 +94,12 @@ const StyledPreviewQr = styled.section`
   .qr-amount-wrapper{
     background-color: #D7015A;
     inline-size: 15.625rem;
-    block-size: 2.5rem;
+    block-size: 3rem;
     border-radius: 1rem;
     color: white;
     display: flex;
     align-items: center;
-    padding: 0 1.5rem;
+    padding: 0.4rem 1.5rem;
     box-sizing: border-box;
     margin-block-end: .75rem;
     justify-content: center;
@@ -136,11 +136,11 @@ const PreviewQr = forwardRef(({format = false, tick, venue, amount}, ref) => {
           <div className="qr-section">
             <Qr tick={tick} />
           </div>
-          <p className="qr-note">*ESTE CÓDIGO QR ES VALIDO UNICAMENTE EN:</p>
+          <p className="qr-note">*ESTA CORTESÍA ES VÁLIDA ÚNICAMENTE EN:</p>
           <p className="qr-venue">{venue || '...'}</p>
         </section>
         <div className="qr-amount-wrapper">
-          <p>Qr válido por: <span>${amount || 0}</span> </p>
+          <p>Cortesía válida por: <span>${amount || 0}</span> </p>
         </div>
         <img src={logoYoshiCash} alt="Logo de YoshiCash" tittle="Logo de YoshiCash" width={124} height={41} />
       </StyledPreviewQr>
