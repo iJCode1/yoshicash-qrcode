@@ -36,6 +36,19 @@ const Header = styled.header`
   h2, p{
     margin: 0;
   }
+
+  @media (min-width: 1024px){
+    gap: .75rem;
+    margin-block: 0 1rem;
+
+    img{
+      inline-size: 56px;
+    }
+
+    h2{
+      font-size: 2.5rem;
+    }
+  }
 `;
 
 function App() {
@@ -258,90 +271,97 @@ function App() {
       <Toaster position="top-right" richColors closeButton duration={3000} pauseWhenPageIsHidden={false} />
       <Navbar></Navbar>
       <Container>
-        <Header>
-          <img src={iconQR} alt="Icono de QR" width="80"/>
-          <h2>Digitaliza Tu Código QR</h2>
-          <p>Ingresa el código o escanea el QR para digitalizar tu ticket</p>
-        </Header>
-        <div>
-          <label htmlFor="tick">Ingresa el código (tick) <span>*</span></label>
-          <div className="input-container">
-            <span>
-              <Icon icon={iconTicket} iconText="Icono de Ticket" ancho="24px" alto="24px" />
-            </span>
-            <input className="input-tick" id="tick" name="tick" placeholder="tick-e0127..." value={tick} onChange={setTickValue} required />
-            <i className="bar-tick"></i>
-            <button type="button" onClick={qrScanner} className="scanner-code">
-              <span>
-                <Icon icon={iconCamera} iconText="Icono de Camara" ancho="26px" alto="26px" />
-              </span>
-              Escanear
-            </button>
-          </div>
-        </div>
-        <section>
-          <label htmlFor="format">¿QR con formato? <span>*</span></label>
-          <ToggleButton withFormat={format} setFormatValue={setFormatValue}></ToggleButton>
-        </section>
-        { format && ( 
-          <>
+        <div className="layout">
+          <div className={`form-column${format ? "" : " form-column--centered"}`}>
+            <Header>
+              <img src={iconQR} alt="Icono de QR" width="80"/>
+              <h2>Digitaliza Tu Código QR</h2>
+              <p>Ingresa el código o escanea el QR para digitalizar tu ticket</p>
+            </Header>
             <div>
-              <label className="label-wrong" htmlFor="venue">Ingresa el recinto <span>*</span></label>
-              {/* <input name="venue" placeholder="Navidalia ..." value={venue} onChange={setVenueValue} required></input> */}
+              <label htmlFor="tick">Ingresa el código (tick) <span>*</span></label>
               <div className="input-container">
                 <span>
-                  <Icon icon={iconLocation} iconText="Icono de Evento" ancho="22px" alto="22px" />
+                  <Icon icon={iconTicket} iconText="Icono de Ticket" ancho="24px" alto="24px" />
                 </span>
-                <input
-                  id="venue"
-                  name="venue"
-                  list="venues-list"
-                  placeholder="Navidalia ..."
-                  value={venue}
-                  onChange={setVenueValue}
-                  required
-                  autoComplete="off"
-                />
-              </div>
-
-              <datalist id="venues-list">
-                {VENUES.map((v) => (
-                  <option key={v.value} value={v.label} />
-                ))}
-              </datalist>
-            </div>
-            <div>
-              <label className="label-wrong" htmlFor="amount">Ingresa el monto <span>*</span></label>
-              <div className="input-container">
-                <span>
-                  <Icon icon={iconMoney} iconText="Icono de Cantidad" ancho="24px" alto="24px" />
-                </span>
-                <input id="amount" type="number" name="amount" placeholder="500" value={amount} onChange={setAmountValue} onWheel={(e) => e.target.blur()} required></input>
+                <input className="input-tick" id="tick" name="tick" placeholder="tick-e0127..." value={tick} onChange={setTickValue} required />
+                <i className="bar-tick"></i>
+                <button type="button" onClick={qrScanner} className="scanner-code">
+                  <span>
+                    <Icon icon={iconCamera} iconText="Icono de Camara" ancho="26px" alto="26px" />
+                  </span>
+                  Escanear
+                </button>
               </div>
             </div>
             <section>
-              <label htmlFor="courtesy">¿Es cortesía?</label>
-              <ToggleButton id="courtesy" withFormat={courtesy} setFormatValue={setCourtesyValue}></ToggleButton>
+              <label htmlFor="format">¿QR con formato? <span>*</span></label>
+              <ToggleButton id="format" withFormat={format} setFormatValue={setFormatValue}></ToggleButton>
             </section>
-          </>
-          )}
-        {tick ? (
-          <PreviewQr 
-            ref={previewRef}
-            tick={tick}
-            format={format} 
-            venue={venue}
-            amount={amount}
-            courtesy={courtesy}
-          />
-        ) : (
-          <Vector img={WaitingTextVector} />
-        )}
-        
-        <section className="actions">
-          <Button Accion={downloadCode} Text={"Descargar"} isDisabled={disabledButton} icon={disabledButton ? iconDownloadWhite : iconDownload} iconText="Icono de Descarga" type="download"></Button>
-          <Button Accion={copyCode} isDisabled={disabledButton} Text="Copiar" icon={iconCopy} iconText="Icono de copiar al portapapeles" type="copy"></Button>
-        </section>
+            { format && ( 
+              <>
+                <div>
+                  <label className="label-wrong" htmlFor="venue">Ingresa el recinto <span>*</span></label>
+                  {/* <input name="venue" placeholder="Navidalia ..." value={venue} onChange={setVenueValue} required></input> */}
+                  <div className="input-container">
+                    <span>
+                      <Icon icon={iconLocation} iconText="Icono de Evento" ancho="22px" alto="22px" />
+                    </span>
+                    <input
+                      id="venue"
+                      name="venue"
+                      list="venues-list"
+                      placeholder="Navidalia ..."
+                      value={venue}
+                      onChange={setVenueValue}
+                      required
+                      autoComplete="off"
+                    />
+                  </div>
+
+                  <datalist id="venues-list">
+                    {VENUES.map((v) => (
+                      <option key={v.value} value={v.label} />
+                    ))}
+                  </datalist>
+                </div>
+                <div>
+                  <label className="label-wrong" htmlFor="amount">Ingresa el monto <span>*</span></label>
+                  <div className="input-container">
+                    <span>
+                      <Icon icon={iconMoney} iconText="Icono de Cantidad" ancho="24px" alto="24px" />
+                    </span>
+                    <input id="amount" type="number" name="amount" placeholder="500" value={amount} onChange={setAmountValue} onWheel={(e) => e.target.blur()} required></input>
+                  </div>
+                </div>
+                <section>
+                  <label htmlFor="courtesy">¿Es cortesía?</label>
+                  <ToggleButton id="courtesy" withFormat={courtesy} setFormatValue={setCourtesyValue}></ToggleButton>
+                </section>
+              </>
+              )}
+          </div>
+          <div className="preview-column">
+            <p className="preview-label">Vista previa</p>
+            {tick ? (
+              <PreviewQr 
+                ref={previewRef}
+                tick={tick}
+                format={format} 
+                venue={venue}
+                amount={amount}
+                courtesy={courtesy}
+              />
+            ) : (
+              <Vector img={WaitingTextVector} />
+            )}
+            
+            <section className="actions">
+              <Button Accion={downloadCode} Text={"Descargar"} isDisabled={disabledButton} icon={disabledButton ? iconDownloadWhite : iconDownload} iconText="Icono de Descarga" type="download"></Button>
+              <Button Accion={copyCode} isDisabled={disabledButton} Text="Copiar" icon={iconCopy} iconText="Icono de copiar al portapapeles" type="copy"></Button>
+            </section>
+          </div>
+        </div>
       </Container>
       {isScanning && (
         <div className="scanner-modal">

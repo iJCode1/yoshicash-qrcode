@@ -136,6 +136,8 @@ const Cont = styled.div`
 
     label{
       font-weight: 600;
+      inline-size: auto;
+      margin-block-end: 0;
       span{
         font-size: 1rem;
         color: #d7015a;
@@ -150,6 +152,74 @@ const Cont = styled.div`
 
   .actions{
     flex-wrap: wrap;
+  }
+
+  /* Two-column layout: stacked on mobile/tablet, side by side from laptop up */
+  .layout,
+  .form-column,
+  .preview-column{
+    gap: 2rem;
+  }
+
+  .preview-label{
+    display: none;
+  }
+
+  @media (min-width: 1024px){
+    .layout{
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      max-inline-size: 72rem;
+      gap: 4rem;
+    }
+
+    .form-column{
+      flex: 1 1 0;
+      max-inline-size: 37.5rem;
+    }
+
+    /* Without format the form is short: center it against the preview */
+    .form-column--centered{
+      align-self: center;
+    }
+
+    .preview-column{
+      flex: 0 0 auto;
+      inline-size: 24rem;
+      max-inline-size: 24rem;
+      gap: 1rem;
+      position: sticky;
+      top: 6.5rem;
+      padding: 1.25rem;
+      box-sizing: border-box;
+      background-color: #fdf4f8;
+      border: 1px solid #f8d8e3;
+      border-radius: 1.5rem;
+    }
+
+    .preview-label{
+      display: block;
+      margin: 0;
+      align-self: flex-start;
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #d7015a;
+    }
+
+    .preview-column .actions{
+      inline-size: 100%;
+      padding: 0;
+      gap: .75rem;
+      flex-wrap: nowrap;
+
+      button{
+        flex: 1 1 0;
+        padding-inline: 1rem;
+      }
+    }
   }
 `
 
