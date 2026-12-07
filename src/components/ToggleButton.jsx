@@ -23,9 +23,9 @@ const StyledToggleButton = styled.button`
   }
 `
 
-const ToggleButton = ({withFormat, setFormatValue}) => {
+const ToggleButton = ({withFormat, setFormatValue, id}) => {
   return (
-    <StyledToggleButton onClick={setFormatValue} $withFormat={withFormat}>
+    <StyledToggleButton id={id} type="button" role="switch" aria-checked={withFormat} onClick={setFormatValue} $withFormat={withFormat}>
       <span></span>
     </StyledToggleButton>
   )

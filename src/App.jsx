@@ -44,6 +44,7 @@ function App() {
   const [format, setFormat] = useState(false);
   const [venue, setVenue] = useState("");
   const [amount, setAmount] = useState("");
+  const [courtesy, setCourtesy] = useState(false);
   const previewRef = useRef(null); 
   const scannerRef = useRef(null);
   const isClosingScannerRef = useRef(false);
@@ -65,6 +66,10 @@ function App() {
 
   const setFormatValue = () => {    
     setFormat(!format);
+  }
+
+  const setCourtesyValue = () => {
+    setCourtesy(!courtesy);
   }
 
   const setVenueValue = (e) => {
@@ -314,6 +319,10 @@ function App() {
                 <input id="amount" type="number" name="amount" placeholder="500" value={amount} onChange={setAmountValue} onWheel={(e) => e.target.blur()} required></input>
               </div>
             </div>
+            <section>
+              <label htmlFor="courtesy">¿Es cortesía?</label>
+              <ToggleButton id="courtesy" withFormat={courtesy} setFormatValue={setCourtesyValue}></ToggleButton>
+            </section>
           </>
           )}
         {tick ? (
@@ -323,6 +332,7 @@ function App() {
             format={format} 
             venue={venue}
             amount={amount}
+            courtesy={courtesy}
           />
         ) : (
           <Vector img={WaitingTextVector} />

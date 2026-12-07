@@ -94,28 +94,34 @@ const StyledPreviewQr = styled.section`
   .qr-amount-wrapper{
     background-color: #D7015A;
     inline-size: 15.625rem;
-    block-size: 2.5rem;
+    min-block-size: 2.5rem;
     border-radius: 1rem;
     color: white;
     display: flex;
     align-items: center;
-    padding: 0 1.5rem;
+    padding: .6rem 1rem;
     box-sizing: border-box;
     margin-block-end: .75rem;
     justify-content: center;
 
     > p {
-      font-size: 1rem;
+      font-size: .9rem;
+      line-height: 1.3;
     }
 
     > p > span{
       padding-inline-start: .2rem;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
+      white-space: nowrap;
     }
   }
 `
 
-const PreviewQr = forwardRef(({format = false, tick, venue, amount}, ref) => {
+const amountFormatter = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 2 });
+
+const formatAmount = (amount) => amountFormatter.format(Number(amount) || 0);
+
+const PreviewQr = forwardRef(({format = false, tick, venue, amount, courtesy = false}, ref) => {
   const previewRef = useRef(null);
 
   useImperativeHandle(ref, () => previewRef.current);
@@ -136,11 +142,13 @@ const PreviewQr = forwardRef(({format = false, tick, venue, amount}, ref) => {
           <div className="qr-section">
             <Qr tick={tick} />
           </div>
-          <p className="qr-note">*ESTE CÓDIGO QR ES VALIDO UNICAMENTE EN:</p>
+          <p className="qr-note">
+            {courtesy ? "*ESTA CORTESÍA ES VÁLIDA ÚNICAMENTE EN:" : "*ESTE CÓDIGO QR ES VALIDO UNICAMENTE EN:"}
+          </p>
           <p className="qr-venue">{venue || '...'}</p>
         </section>
         <div className="qr-amount-wrapper">
-          <p>Qr válido por: <span>${amount || 0}</span> </p>
+          <p>{courtesy ? "Cortesía válida por:" : "Qr válido por:"} <span>${formatAmount(amount)}</span> </p>
         </div>
         <img src={logoYoshiCash} alt="Logo de YoshiCash" tittle="Logo de YoshiCash" width={124} height={41} />
       </StyledPreviewQr>
