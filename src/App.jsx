@@ -272,7 +272,7 @@ function App() {
       <Navbar></Navbar>
       <Container>
         <div className="layout">
-          <div className={`form-column${format ? "" : " form-column--centered"}`}>
+          <div className="form-column">
             <Header>
               <img src={iconQR} alt="Icono de QR" width="80"/>
               <h2>Digitaliza Tu Código QR</h2>

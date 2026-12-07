@@ -166,9 +166,14 @@ const Cont = styled.div`
   }
 
   @media (min-width: 1024px){
+    /* Fill the screen below the navbar and center the content when it is shorter */
+    min-block-size: calc(100dvh - 9rem);
+    justify-content: center;
+
     .layout{
       flex-direction: row;
-      align-items: flex-start;
+      /* Form and preview are vertically centered against each other */
+      align-items: center;
       justify-content: center;
       max-inline-size: 72rem;
       gap: 4rem;
@@ -177,11 +182,6 @@ const Cont = styled.div`
     .form-column{
       flex: 1 1 0;
       max-inline-size: 37.5rem;
-    }
-
-    /* Without format the form is short: center it against the preview */
-    .form-column--centered{
-      align-self: center;
     }
 
     .preview-column{
